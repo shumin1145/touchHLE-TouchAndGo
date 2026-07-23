@@ -59,6 +59,14 @@ jobs:
           cd android
           echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
 
+      - name: Download Boost headers
+        run: |
+          wget -q "https://archives.boost.io/release/1.84.0/source/boost_1_84_0.tar.gz" -O boost.tar.gz
+          tar -xzf boost.tar.gz
+          mkdir -p vendor
+          mv boost_1_84_0/boost vendor/boost
+          rm -rf boost_1_84_0 boost.tar.gz
+
       - name: Build Android APK
         env:
           ANDROID_NDK_ROOT: ${{ env.ANDROID_NDK_ROOT }}

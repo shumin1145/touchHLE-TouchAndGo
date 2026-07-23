@@ -63,8 +63,9 @@ jobs:
         run: |
           wget -q "https://archives.boost.io/release/1.84.0/source/boost_1_84_0.tar.gz" -O boost.tar.gz
           tar -xzf boost.tar.gz
-          mkdir -p vendor
-          mv boost_1_84_0/boost vendor/boost
+          mkdir -p vendor/boost
+          mv boost_1_84_0/boost vendor/boost/
+          test -f vendor/boost/boost/version.hpp
           rm -rf boost_1_84_0 boost.tar.gz
 
       - name: Build Android APK

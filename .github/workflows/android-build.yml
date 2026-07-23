@@ -73,6 +73,7 @@ jobs:
           ANDROID_NDK_ROOT: ${{ env.ANDROID_NDK_ROOT }}
           ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
           NDK_HOME: ${{ env.NDK_HOME }}
+          RUSTFLAGS: "-A warnings"
         run: |
           cd android
           gradle assembleRelease --no-daemon --stacktrace

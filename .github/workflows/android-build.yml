@@ -9,8 +9,12 @@ on:
 
 jobs:
   build-android:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-latest
     timeout-minutes: 120
+    permissions:
+      actions: write
+      contents: read
+      id-token: write
     steps:
       - name: Checkout repository with submodules
         uses: actions/checkout@v4

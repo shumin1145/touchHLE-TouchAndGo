@@ -10,7 +10,7 @@ on:
 jobs:
   build-android:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - name: Checkout repository with submodules
         uses: actions/checkout@v4
@@ -31,6 +31,7 @@ jobs:
           sdkmanager --install "ndk;25.2.9519653"
           echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/25.2.9519653" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/25.2.9519653" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$ANDROID_SDK_ROOT/ndk/25.2.9519653" >> "$GITHUB_ENV"
 
       - name: Install Rust toolchain
         uses: actions-rust-lang/setup-rust-toolchain@v1
@@ -38,10 +39,33 @@ jobs:
           toolchain: stable
           target: aarch64-linux-android
 
-      - name: Debug environment
+      - name: Install cargo-ndk
+        run: cargo install cargo-ndk
+
+      - name: Install native build dependencies
         run: |
-          echo "JAVA_HOME=$JAVA_HOME"
-          echo "ANDROID_SDK_ROOT=$ANDROID_SDK_ROOT"
-          echo "ANDROID_NDK_ROOT=$ANDROID_NDK_ROOT"
-          rustc --version
-          cargo --version
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build
+
+      - name: Install Gradle 8.11.1
+        run: |
+          wget -q "https://services.gradle.org/distributions/gradle-8.11.1-bin.zip" -O gradle.zip
+          unzip -q gradle.zip
+          sudo mv gradle-8.11.1 /opt/gradle
+          echo "/opt/gradle/bin" >> "$GITHUB_PATH"
+
+      - name: Build Android APK
+        env:
+          ANDROID_NDK_ROOT: ${{ env.ANDROID_NDK_ROOT }}
+          ANDROID_NDK_HOME: ${{ env.ANDROID_NDK_HOME }}
+          NDK_HOME: ${{ env.NDK_HOME }}
+        run: |
+          cd android
+          gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: touchHLE-TouchAndGo-release
+          path: android/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error

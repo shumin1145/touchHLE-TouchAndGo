@@ -54,6 +54,11 @@ jobs:
           sudo mv gradle-8.11.1 /opt/gradle
           echo "/opt/gradle/bin" >> "$GITHUB_PATH"
 
+      - name: Create local.properties
+        run: |
+          cd android
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+
       - name: Build Android APK
         env:
           ANDROID_NDK_ROOT: ${{ env.ANDROID_NDK_ROOT }}

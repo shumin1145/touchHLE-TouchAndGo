@@ -8,7 +8,7 @@
  */
 
 //package emu.skyline.provider
-package org.touchhle.android;
+package com.thegakecreators.TouchAndGo
 
 import android.database.Cursor
 import android.database.MatrixCursor

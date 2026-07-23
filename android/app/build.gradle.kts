@@ -44,16 +44,12 @@ android {
         buildConfig = true
     }
     defaultConfig {
-        val branding = getTouchHLEBranding()
-        applicationId = "org.touchhle.android"
-        if (!branding.isEmpty()) {
-            applicationIdSuffix = branding.lowercase()
-        }
-        resValue("string", "app_name", join("touchHLE", " ", branding))
-        buildConfigField("String", "APP_NAME", "\"${join("touchHLE", " ", branding)}\"")
-        manifestPlaceholders["icon"] = join("@drawable/icon", "_", branding.lowercase())
-        buildConfigField("int", "APP_ICON", join("R.drawable.icon", "_", branding.lowercase()))
-        versionName = join(getTouchHLEVersionName(), " ", branding)
+        applicationId = "com.thegakecreators.TouchAndGo"
+        resValue("string", "app_name", "Touch and Go")
+        buildConfigField("String", "APP_NAME", "\"Touch and Go\"")
+        manifestPlaceholders["icon"] = "@drawable/icon"
+        buildConfigField("int", "APP_ICON", "R.drawable.icon")
+        versionName = "1.0"
 
         minSdk = 21 // first version with AArch64
         targetSdk = 31
@@ -127,7 +123,7 @@ android {
     lint {
         abortOnError = false
     }
-    namespace = "org.touchhle.android"
+    namespace = "com.thegakecreators.TouchAndGo"
 }
 
 cargoNdk {

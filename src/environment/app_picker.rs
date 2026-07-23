@@ -49,33 +49,18 @@ struct AppInfo {
     icon_ui_image: Option<id>,
 }
 
-pub fn app_picker(options: Options) -> Result<(PathBuf, Vec<String>), String> {
+pub fn app_picker(_options: Options) -> Result<(PathBuf, Vec<String>), String> {
     let apps_dir = paths::user_data_base_path().join(paths::APPS_DIR);
+    let app_path = apps_dir.join("Touch_and_Go_v1.1.ipa");
 
-    let apps: Result<Vec<AppInfo>, String> = if !apps_dir.is_dir() {
-        Err(format!("The {} directory couldn't be found. Check you're running touchHLE from the right directory.", apps_dir.display()))
-    } else {
-        enumerate_apps(&apps_dir)
-            .map_err(|err| {
-                format!(
-                    "Couldn't get list of apps in the {} directory: {}.",
-                    apps_dir.display(),
-                    err
-                )
-            })
-            .and_then(|apps| {
-                if apps.is_empty() {
-                    Err(format!(
-                        "No apps were found in the {} directory.",
-                        apps_dir.display()
-                    ))
-                } else {
-                    Ok(apps)
-                }
-            })
-    };
+    if !app_path.is_file() {
+        return Err(format!(
+            "Bundled app not found at {}. Please ensure the IPA was copied to the device.",
+            app_path.display()
+        ));
+    }
 
-    show_app_picker_gui(options, apps)
+    Ok((app_path, Vec::new()))
 }
 
 fn enumerate_apps(apps_dir: &Path) -> Result<Vec<AppInfo>, std::io::Error> {
